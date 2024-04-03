@@ -4,6 +4,13 @@
 
 ### URL: /api/v1/product
 ### METHOD: GET
+### Query Params
+
+| key | Value |
+|-----|-------|
+|q | Bicycle |
+|offset| 0|
+|limit|20|
 
 #### Response
 ##### Header
