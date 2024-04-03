@@ -26,12 +26,16 @@ status code : 200
             "id": 1,
             "product_name": "Balance Training Bicycle",
             "product_price": 119.95,
+            "product_price_thb": 4314.6,
+            "product_price_full_thb": 4314.597182,            
             "product_image": "/Balance_Training_Bicycle.png"
         },
         {
             "id": 2,
             "product_name": "43 Piece dinner Set",
             "product_price": 12.95,
+            "product_price_thb": 465.81,
+            "product_price_full_thb": 465.811034,
             "product_image": "/43_Piece_dinner_Set.png"
         }
     ]
@@ -44,6 +48,8 @@ status code : 200
 | id | int | รหัสสินค้า |
 | product_name | string | ชื่อสินค้า |
 | product_price | decimal | ราคาสินค้า |
+| product_price_thb | decimal | ราคาสินค้า(บาท) |
+| product_price_full_thb | decimal | ราคาสินค้า(บาท) จุดทศนิยม 6 ตำแหน่ง |
 | product_image | string | รูปภาพสินค้า |
 
 
@@ -71,6 +77,8 @@ status code : 200
     "id": 2,
     "product_name": "43 Piece dinner Set",
     "product_price": 12.95,
+    "product_price_thb": 465.81,
+    "product_price_full_thb": 465.811034,
     "product_image": "/43_Piece_dinner_Set.png",
     "quantity": 10,
     "product_brand": "CoolKidz"
@@ -81,6 +89,8 @@ status code : 200
 |---------|----------|--------|
 | product_name | string | ชื่อสินค้า |
 | product_price | decimal | ราคาสินค้า |
+| product_price_thb | decimal | ราคาสินค้า(บาท) |
+| product_price_full_thb | decimal | ราคาสินค้า(บาท) จุดทศนิยม 6 ตำแหน่ง |
 | product_quantity | int | จำนวนสินค้า |
 | product_brand | string | ยี่ห้อสินค้า |
 | product_image | string | รูปภาพสินค้า |
