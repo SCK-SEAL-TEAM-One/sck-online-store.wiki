@@ -1,6 +1,6 @@
-## API Product list
+## API Search Product
 ### คำอธิบาย
-สำหรับไว้แสดงรายการสินค้า
+สำหรับไว้ค้นหารายการสินค้า
 
 ### URL: /api/v1/product
 ### METHOD: GET
