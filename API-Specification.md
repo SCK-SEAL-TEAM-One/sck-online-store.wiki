@@ -113,20 +113,32 @@ status code : 200
 ##### Body
 ```json
 {
-	"cart":[
-		{
-			"product_id": 2,
-			"quantity": 1
-		}
-	],
-	"shipping_method": "Kerry",
-	"shipping_address": "405/37 ถ.มหิดล",
-	"shipping_sub_district": "ท่าศาลา",
-	"shipping_district": "เมือง",
-	"shipping_province": "เชียงใหม่",
-	"shipping_zip_code": "50000",
-	"recipient_name": "ณัฐญา ชุติบุตร",
-	"recipient_phone_number": "0970809292"
+    "cart": [
+        {
+            "product_id": 1,
+            "quantity": 1
+        }
+    ],
+    "burn_point": 0,
+    "sub_total_price": 4314.6,
+    "discount_price": 0,
+    "total_price": 4364.6,
+    "shipping_method_id": 1,
+    "shipping_address": "189/413 หมู่ 2",
+    "shipping_sub_district": "แพรกษาใหม่",
+    "shipping_district": "เมืองสมุทรปราการ",
+    "shipping_province": "สมุทรปราการ",
+    "shipping_zip_code": "10280",
+    "recipient_first_name": "พงศกร",
+    "recipient_last_name": "รุ่งเรืองทรัพย์",
+    "recipient_phone_number": "090912799",
+    "payment_method_id": 1,
+    "payment_information": {
+        "card_name": "พงศกร รุ่งเรืองทรัพย์",
+        "card_number": "4719 7005 9159 0995",
+        "expire_date": "02/26",
+        "cvv": "75"
+    }
 }
 ```
 
@@ -135,14 +147,25 @@ status code : 200
 | cart | object | ตะกร้าสินค้า |
 | product_id | int | หมายเลขคำสั่งซื้อ |
 | quantity | int | จำนวนสินค้า |
+|burn_point| int | จำนวนพ้อยที่ใช้ |
+|sub_total_price|decimal| ราคาก่อนลด |
+|discount_price |decimal| ส่วนลด |
+|total_price|decimal|ราคาสุทธิ|
 | shipping_method | string | วิธีการจัดส่ง |
 | shipping_address | string | ที่อยู่ |
 | shipping_sub_district | string | ตำบล |
 | shipping_district | string | อำเภอ |
 | shipping_province | string | จังหวัด |
 | shipping_zip_code | string | รหัสไปรษณีย์ |
-| recipient_name | string | ชื่อผู้รับ |
+|recipient_first_name| string | ชื่อผู้รับ |
+|recipient_last_name| string | นามสกุลผู้รับ |
 | recipient_phone_number | string | เบอร์โทรศัพท์ |
+|payment_method_id| int | ประเภทการจ่ายเงิน |
+|payment_information| object | รายละเอียดการชำระเงิน|
+|card_name| string | ชื่อผู้ถือบัตร |
+|card_number| string |หมายเลขบัตร|
+|expire_date| string | วันหมดอายุของบัตร |
+|cvv | string | Card Verification Value |
 
 #### Response
 ##### Header
@@ -157,14 +180,12 @@ status code : 200
 status code : 200
 {
     "order_id": 8004359122,
-    "total_price": 14.95
 }
 ```
 
 | **Name**  | **Type**     | **Description**  |
 |---------|----------|--------|
 | order_id | int | รหัสคำสั่งซื้อ |
-| total_price | decimal | ราคารวม |
 
 
 ## API : Confirm Payment
@@ -185,27 +206,15 @@ status code : 200
 ```json
 {
     "order_id" : 8004359122,
-    "payment_type" : "credit",
-    "type" : "visa",
-    "card_number" : "4719700591590995",
-    "cvv" : "752",
-    "expired_month" : 7,
-    "expired_year" : 20,
-    "card_name" : "Karnwat Wongudom",
-    "total_price" : 14.95
+    "otp": 124532,
+    "ref_otp": "AXYZ"}
 }
 ```
 | **Name**  | **Type**     | **Description**  |
 |---------|----------|--------|
-| order_id | int | เลขของออเดอร์
-| payment_type | string | วิธีการชำระเงิน|
-| type | string | ประเภทบัตร |
-| card_number | string | หมายเลขบัตร |
-| cvv | string | ยี่ห้อสินค้า |
-| expired_month | int | เดือนที่หมดอายุของบัตร |
-| expired_year | int | ปีที่หมดอายุของบัตร |
-| card_name | string | ชื่อผู้ถือบัตร |
-| total_price | decimal | ราคารวม |
+| order_id | int | หมายเลขของออเดอร์ |
+| otp | int | One Time Password |
+| ref_otp | string | ค่ายืนยัน OTP |
 
 #### Response
 ##### Header
@@ -219,10 +228,16 @@ status code : 200
 ```json
 // Success (status code: 200)
 {
-    "notify_message": "วันเวลาที่ชำระเงิน 1/3/2020 13:30:00 หมายเลขคำสั่งซื้อ 8004359122 คุณสามารถติดตามสินค้าผ่านช่องทาง Kerry หมายเลข 1785261900"
+    "order_id": 3,
+    "payment_date": "2024-04-03T12:24:49.129923684+07:00",
+    "shipping_method_id": 1,
+    "tracking_number": "KR-385525357"
 }
 ```
 | **Name**  | **Type**     | **Description**  |
 |---------|----------|--------|
-| notify_message | string | ข้อความแจ้งเตือน |
+| order_id | int | หมายเลขของออเดอร์ |
+| payment_date | int | วันเวลาการชำระเงิน |
+| shipping_method_id | int | หมายเลขช่องทางการส่งสินค้า |
+| tracking_number | string | หมายเลขติดตามการส่งสินค้า |
 
