@@ -107,6 +107,99 @@ status code : 200
 | product_brand          | string   | ยี่ห้อสินค้า                        |
 | product_image          | string   | รูปภาพสินค้า                        |
 
+## API : Add to Card
+
+### คำอธิบาย
+
+เพิ่มสินค้าลงตระกร้า
+
+### URL : /api/v1/addCart
+
+### METHOD: PUT
+
+#### Request
+
+##### Header
+
+```json
+{
+  "Content-Type": "application/json"
+}
+```
+
+##### Body
+
+```json
+{
+   "product_id": 1,
+   "quantity": 1
+}
+```
+
+| **Name**               | **Type** | **Description**         |
+| ---------------------- | -------- | ----------------------- |
+| product_id             | int      | หมายเลขสินค้า       |
+| quantity               | int      | จำนวนสินค้า             |
+
+#### Response
+
+##### Header
+
+```json
+{
+  "Content-Type": "application/json"
+}
+```
+
+##### Body
+
+```json
+status code : 200
+{
+    "carts": [
+        {
+            "id": 1,
+            "user_id": 1,
+            "product_id": 1,
+            "quantity": 1,
+            "product_name": "Balance Training Bicycle",
+            "product_price": 119.95,
+            "product_price_thb": 4314.6,
+            "product_price_full_thb": 4314.597182,
+            "product_image": "/Balance_Training_Bicycle.png",
+            "stock": 100,
+            "product_brand": "SportsFun"
+        }
+    ],
+    "summary": {
+        "total_price": 119.95,
+        "total_price_thb": 4314.6,
+        "total_price_full_thb": 4314.597182,
+        "receive_point": 43
+    }
+}
+```
+
+| **Name**               | **Type** | **Description**                     |
+| ---------------------- | -------- | ----------------------------------- |
+| carts                  | object   | ตะกร้าสินค้า                        |
+| user_id                | int      | หมายเลขผู้ใช้งาน                    |
+| product_id             | int      | หมายเลขสินค้า                       |
+| quantity               | int      | จำนวนสินค้า                         |
+| product_name           | string   | ชื่อสินค้า                          |
+| product_price          | decimal  | ราคาสินค้า                          |
+| product_price_thb      | decimal  | ราคาสินค้า(บาท)                     |
+| product_price_full_thb | decimal  | ราคาสินค้า(บาท) จุดทศนิยม 6 ตำแหน่ง |
+| product_image          | string   | รูปภาพสินค้า                        |
+| stock                  | int      | จำนวนสินค้าในสต๊อก                  |
+| product_brand          | string   | ยี่ห้อสินค้า                        |
+| summary                | object   | ตะกร้าสินค้า                        |
+| total_price            | decimal  | ราคาสุทธิ                           |
+| total_price_thb        | decimal  | ราคาสุทธิ(บาท)                      |
+| total_price_full_thb   | decimal  | ราคาสุทธิ(บาท) จุดทศนิยม 6 ตำแหน่ง  |
+| receive_point          | int      | จำนวนพ้อยที่ได้รับ                  |
+
+
 ## API : Submit Order
 
 ### คำอธิบาย
@@ -163,7 +256,7 @@ status code : 200
 | **Name**               | **Type** | **Description**         |
 | ---------------------- | -------- | ----------------------- |
 | cart                   | object   | ตะกร้าสินค้า            |
-| product_id             | int      | หมายเลขคำสั่งซื้อ       |
+| product_id             | int      | หมายเลขสินค้า       |
 | quantity               | int      | จำนวนสินค้า             |
 | burn_point             | int      | จำนวนพ้อยที่ใช้         |
 | sub_total_price        | decimal  | ราคาก่อนลด              |
