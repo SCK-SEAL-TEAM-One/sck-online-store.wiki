@@ -99,6 +99,7 @@ status code : 200
 
 | **Name**               | **Type** | **Description**                     |
 | ---------------------- | -------- | ----------------------------------- |
+| id                     | int      | รหัสสินค้า                          |
 | product_name           | string   | ชื่อสินค้า                          |
 | product_price          | decimal  | ราคาสินค้า                          |
 | product_price_thb      | decimal  | ราคาสินค้า(บาท)                     |
@@ -138,8 +139,8 @@ status code : 200
 
 | **Name**               | **Type** | **Description**         |
 | ---------------------- | -------- | ----------------------- |
-| product_id             | int      | หมายเลขสินค้า       |
-| quantity               | int      | จำนวนสินค้า             |
+| product_id             | int      | รหัสสินค้า                 |
+| quantity               | int      | จำนวนสินค้า               |
 
 #### Response
 
@@ -183,8 +184,8 @@ status code : 200
 | **Name**               | **Type** | **Description**                     |
 | ---------------------- | -------- | ----------------------------------- |
 | carts                  | object   | ตะกร้าสินค้า                        |
-| user_id                | int      | หมายเลขผู้ใช้งาน                    |
-| product_id             | int      | หมายเลขสินค้า                       |
+| user_id                | int      | รหัสผู้ใช้งาน                    |
+| product_id             | int      | รหัสสินค้า                        |
 | quantity               | int      | จำนวนสินค้า                         |
 | product_name           | string   | ชื่อสินค้า                          |
 | product_price          | decimal  | ราคาสินค้า                          |
@@ -256,7 +257,7 @@ status code : 200
 | **Name**               | **Type** | **Description**         |
 | ---------------------- | -------- | ----------------------- |
 | cart                   | object   | ตะกร้าสินค้า            |
-| product_id             | int      | หมายเลขสินค้า       |
+| product_id             | int      | รหัสสินค้า       |
 | quantity               | int      | จำนวนสินค้า             |
 | burn_point             | int      | จำนวนพ้อยที่ใช้         |
 | sub_total_price        | decimal  | ราคาก่อนลด              |
@@ -325,7 +326,7 @@ status code : 200
 
 ```json
 {
-  "order_id": 8004359122,
+  "order_id": 1,
   "otp": 124532,
   "ref_otp": "AXYZ"
 }
@@ -333,7 +334,7 @@ status code : 200
 
 | **Name** | **Type** | **Description**   |
 | -------- | -------- | ----------------- |
-| order_id | int      | หมายเลขของออเดอร์ |
+| order_id | int      | รหัสคำสั่งซื้อ|
 | otp      | int      | One Time Password |
 | ref_otp  | string   | รหัสยืนยัน OTP    |
 
@@ -352,7 +353,7 @@ status code : 200
 ```json
 // Success (status code: 200)
 {
-  "order_id": 3,
+  "order_id": 1,
   "payment_date": "2024-04-03T12:24:49.129923684+07:00",
   "shipping_method_id": 1,
   "tracking_number": "KR-385525357"
@@ -361,7 +362,7 @@ status code : 200
 
 | **Name**           | **Type** | **Description**            |
 | ------------------ | -------- | -------------------------- |
-| order_id           | int      | หมายเลขของออเดอร์          |
+| order_id           | int      | รหัสคำสั่งซื้อ         |
 | payment_date       | int      | วันเวลาการชำระเงิน         |
 | shipping_method_id | int      | หมายเลขช่องทางการส่งสินค้า |
 | tracking_number    | string   | หมายเลขติดตามการส่งสินค้า  |
