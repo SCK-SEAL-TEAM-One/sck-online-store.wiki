@@ -122,12 +122,10 @@ status code : 200
 
 ##### Header
 
-```json
-{
-  "Content-Type": "application/json",
-  "uid": 1
-}
-```
+| key    | Value   |
+| ------ | ------- |
+| Content-Type  | application/json |
+| uid | 1       |
 
 ##### Body
 
@@ -147,12 +145,9 @@ status code : 200
 
 ##### Header
 
-```json
-{
-  "Content-Type": "application/json",
-  "uid": 1
-}
-```
+| key    | Value   |
+| ------ | ------- |
+| Content-Type  | application/json |
 
 ##### Body
 
@@ -217,12 +212,10 @@ status code : 200
 
 ##### Header
 
-```json
-{
-  "Content-Type": "application/json",
-  "uid": 1
-}
-```
+| key    | Value   |
+| ------ | ------- |
+| Content-Type  | application/json |
+| uid | 1       |
 
 ##### Body
 
@@ -286,12 +279,9 @@ status code : 200
 
 ##### Header
 
-```json
-{
-  "Content-Type": "application/json",
-  "uid": 1
-}
-```
+| key    | Value   |
+| ------ | ------- |
+| Content-Type  | application/json |
 
 ##### Body
 
@@ -320,12 +310,10 @@ status code : 200
 
 ##### Header
 
-```json
-{
-  "Content-Type": "application/json",
-  "uid": 1
-}
-```
+| key    | Value   |
+| ------ | ------- |
+| Content-Type  | application/json |
+| uid | 1       |
 
 ##### Body
 
@@ -347,12 +335,9 @@ status code : 200
 
 ##### Header
 
-```json
-{
-  "Content-Type": "application/json",
-  "uid": 1
-}
-```
+| key    | Value   |
+| ------ | ------- |
+| Content-Type  | application/json |
 
 ##### Body
 
