@@ -124,7 +124,8 @@ status code : 200
 
 ```json
 {
-  "Content-Type": "application/json"
+  "Content-Type": "application/json",
+  "uid": 1
 }
 ```
 
@@ -148,7 +149,8 @@ status code : 200
 
 ```json
 {
-  "Content-Type": "application/json"
+  "Content-Type": "application/json",
+  "uid": 1
 }
 ```
 
@@ -217,7 +219,8 @@ status code : 200
 
 ```json
 {
-  "Content-Type": "application/json"
+  "Content-Type": "application/json",
+  "uid": 1
 }
 ```
 
@@ -285,7 +288,8 @@ status code : 200
 
 ```json
 {
-  "Content-Type": "application/json"
+  "Content-Type": "application/json",
+  "uid": 1
 }
 ```
 
@@ -318,7 +322,8 @@ status code : 200
 
 ```json
 {
-  "Content-Type": "application/json"
+  "Content-Type": "application/json",
+  "uid": 1
 }
 ```
 
@@ -344,7 +349,8 @@ status code : 200
 
 ```json
 {
-  "Content-Type": "application/json"
+  "Content-Type": "application/json",
+  "uid": 1
 }
 ```
 
