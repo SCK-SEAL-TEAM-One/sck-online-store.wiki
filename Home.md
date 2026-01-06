@@ -1,3 +1,6 @@
+## Business Needs and Conditions
+1. Order Number
+
 ## API Specification
 1. [API Search Product](https://github.com/SCK-SEAL-TEAM-One/sck-online-store/wiki/API-Specification#api-search)
 2. [API Product detail](https://github.com/SCK-SEAL-TEAM-One/sck-online-store/wiki/API-Specification#api-product-detail)
