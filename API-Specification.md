@@ -18,7 +18,7 @@ Base URL สำหรับ API ทั้งหมดคือ `/api/v1`
   - [Add to Cart](#api-add-to-cart)
   - [Update Cart](#api-update-cart)
   - [Submit Order](#api-submit-order)
-  - [Confirm Payment](#api-submit-order)
+  - [Confirm Payment](#api-confirm-payment)
   - [Order Summary Detail](#api-order-summary-detail)
 
 ---
