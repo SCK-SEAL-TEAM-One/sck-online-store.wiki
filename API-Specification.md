@@ -1,28 +1,197 @@
-## API Search Product
+เอกสารอ้างอิงสำหรับการเชื่อมต่อ API
 
-### คำอธิบาย
+## Global Standards
 
-สำหรับไว้ค้นหารายการสินค้า
+### URL Prefix
+Base URL สำหรับ API ทั้งหมดคือ `/api/v1`
 
-### URL: /api/v1/product
+---
 
-### METHOD: GET
+## Table of Contents
+- [Authentication](#authentication)
+  - [Login](#api-login)
+  - [Refresh Token](#api-refresh-token)
+- [Protected Routes Overview](#protected-routes-overview)
+  - [Search Product](#api-search-product)
+  - [Product Detail](#api-product-detail)
+  - [Cart Detail](#api-cart-detail)
+  - [Add to Cart](#api-add-to-cart)
+  - [Update Cart](#api-update-cart)
+  - [Submit Order](#api-submit-order)
+  - [Confirm Payment](#api-submit-order)
+  - [Order Summary Detail](#api-order-summary-detail)
 
-### Query Params
+---
 
-| key    | Value   |
+## Authentication
+### API: Login
+#### คำอธิบาย
+สำหรับเข้าสู่ระบบ เพื่อรับ Access Token และตั้งค่า Refresh Token ลงใน Cookie (HttpOnly)
+
+#### **Endpoint:** `/login`
+
+#### **Method:** `POST`
+
+#### Request
+
+##### **Header**
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/json |  -  |
+
+##### **Body**
+
+```json
+{
+   "username": "john_doe",
+   "password": "P@ssw0rd"
+}
+```
+
+##### **Header**
+
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/json |  -  |
+| Set-Cookie  | refreshToken=`<refreshToken>` | เฉพาะในกรณีที่ Login สำเร็จ, HttpOnly  |
+
+##### **Body**
+
+```json
+status code : 200 (ระบบจะทำการ Set-Cookie refreshToken (HttpOnly))
+{
+   "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.wvoE0WbVm60w-MnAwbUC4NruJLDb3tJ8irc61DQCgnQ",
+   "message": "Logged in successfully."
+}
+```
+
+```json
+status code : 400
+{
+   "error": "invalid_request",
+   "message": "Both username and password are required."
+}
+```
+
+```json
+status code : 401
+{
+   "error": "invalid_credentials",
+   "message": "Invalid email or password."
+}
+```
+
+### API: Refresh Token
+#### คำอธิบาย
+สำหรับขอ Access Token ใหม่เมื่อ Token เดิมหมดอายุ โดยใช้ Refresh Token ที่ฝังอยู่ใน Cookie
+
+#### **Endpoint:** `/refreshToken`
+
+#### **Method:** `GET`
+
+#### Request
+
+##### **Header**
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/json |  -  |
+| Cookie  | refreshToken=`<refreshToken>` |  HttpOnly  |
+
+##### **Body**
+
+ไม่มี Body
+
+##### **Header**
+
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/json |  -  |
+| Set-Cookie  | refreshToken=`<new_refreshToken>` | เฉพาะในกรณีที่ Refresh Token สำเร็จ, HttpOnly  |
+
+##### **Body**
+
+```json
+status code : 200
+{
+   "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.wvoE0WbVm60w-MnAwbUC4NruJLDb3tJ8irc61DQCgnQ",
+   "message": "Access token refreshed successfully."
+}
+```
+
+```json
+status code : 401 (No Token)
+{
+   "error": "no_token",
+   "message": "No refresh token found. Please log in again."
+}
+```
+
+```json
+status code : 401 (Invalid Token และระบบจะลบ Cookie refreshToken ออก)
+{
+   "error": "invalid_refresh_token",
+   "message": "Refresh token is expired or invalid. Please log in again."
+}
+```
+
+```json
+status code : 500 (Generate Token Failed)
+{
+   "message": "Failed to generate token"
+}
+```
+
+---
+
+## Protected Routes Overview
+Endpoints ในส่วนนี้จำเป็นต้องแนบ _**Header Authorization ทุกครั้ง**_
+
+### Header Requirement:
+```json
+{
+  "Authorization": "Bearer <access_token>"
+}
+```
+
+---
+
+### API: Search Product
+#### คำอธิบาย
+สำหรับค้นหารายการสินค้า
+
+#### **Endpoint:** `/product`
+
+#### **Method:** `GET`
+
+#### Request
+
+##### **Header**
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/json |  -  |
+| Authorization  | Bearer `<access_token>` | **_Required_** |
+| Cookie  | refreshToken=`<refreshToken>` |  Optional, HttpOnly  |
+
+**Query Params**
+
+| Key    | Value   |
 | ------ | ------- |
 | q      | Bicycle |
 | offset | 0       |
 | limit  | 20      |
 
-#### Response
+##### **Body**
 
-##### Header
+ไม่มี Body
 
-Content-Type: application/json
+##### **Header**
 
-##### Body
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/json |  -  |
+| Cookie  | refreshToken=`<refreshToken>` | HttpOnly  |
+
+##### **Body**
 
 ```json
 status code : 200
@@ -59,31 +228,41 @@ status code : 200
 | product_price_full_thb | decimal  | ราคาสินค้า(บาท) จุดทศนิยม 6 ตำแหน่ง |
 | product_image          | string   | รูปภาพสินค้า                        |
 
-## API: Product Detail
 
-### คำอธิบาย
-
+### API: Product Detail
+#### คำอธิบาย
 สำหรับแสดงข้อมูลของสินค้าชิ้นนั้น
 
-### URL: /api/v1/product/:id
+#### **Endpoint:** `/product/:id`
 
 > Example: /api/v1/product/1
 
-### METHOD: GET
+#### **Method:** `GET`
 
 #### Request
 
-##### Header
+##### **Header**
 
-```json
-{
-  "Accept": "application/json"
-}
-```
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/json |  -  |
+| Authorization  | Bearer `<access_token>` | **_Required_** |
+| Cookie  | refreshToken=`<refreshToken>` |  Optional, HttpOnly  |
+
+##### **Body**
+
+ไม่มี Body
 
 #### Response
 
-##### Body
+##### **Header**
+
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/json |  -  |
+| Cookie  | refreshToken=`<refreshToken>` | HttpOnly  |
+
+##### **Body**
 
 ```json
 status code : 200
@@ -108,26 +287,118 @@ status code : 200
 | product_brand          | string   | ยี่ห้อสินค้า                        |
 | product_image          | string   | รูปภาพสินค้า                        |
 
-## API : Add to Card
 
-### คำอธิบาย
+### API: Cart Detail
+#### คำอธิบาย
+สำหรับแสดงข้อมูลของตะกร้าสินค้า
 
-เพิ่มสินค้าลงตระกร้า
+#### URL: `/cart`
 
-### URL : /api/v1/addCart
-
-### METHOD: PUT
+#### METHOD: `GET`
 
 #### Request
 
-##### Header
+##### **Header**
 
-| key    | Value   |
-| ------ | ------- |
-| Content-Type  | application/json |
-| uid | 1       |
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/json |  -  |
+| Authorization  | Bearer `<access_token>` | **_Required_** |
+| Cookie  | refreshToken=`<refreshToken>` |  Optional, HttpOnly  |
 
-##### Body
+##### **Body**
+
+ไม่มี Body
+
+#### Response
+
+##### **Header**
+
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/json |  -  |
+| Cookie  | refreshToken=`<refreshToken>` | HttpOnly  |
+
+##### **Body**
+
+```json
+status code : 200 (กรณีทีไม่มีสินค้าในตะกร้า)
+{
+    "carts": [],
+    "summary": {
+        "total_price": 0,
+        "total_price_thb": 0,
+        "total_price_full_thb": 0,
+        "receive_point": 0
+    }
+}
+```
+
+```json
+status code : 200 (กรณีที่มีสินค้าในตะกร้า)
+{
+    "carts": [
+        {
+            "id": 1,
+            "user_id": 1,
+            "product_id": 1,
+            "quantity": 1,
+            "product_name": "Balance Training Bicycle",
+            "product_price": 119.95,
+            "product_price_thb": 4314.6,
+            "product_price_full_thb": 4314.597182,
+            "product_image": "/Balance_Training_Bicycle.png",
+            "stock": 100,
+            "product_brand": "SportsFun"
+        }
+    ],
+    "summary": {
+        "total_price": 119.95,
+        "total_price_thb": 4314.6,
+        "total_price_full_thb": 4314.597182,
+        "receive_point": 43
+    }
+}
+```
+
+| **Name**               | **Type** | **Description**                     |
+| ---------------------- | -------- | ----------------------------------- |
+| carts                  | object   | ตะกร้าสินค้า                        |
+| user_id                | int      | รหัสผู้ใช้งาน                    |
+| product_id             | int      | รหัสสินค้า                        |
+| quantity               | int      | จำนวนสินค้า                         |
+| product_name           | string   | ชื่อสินค้า                          |
+| product_price          | decimal  | ราคาสินค้า                          |
+| product_price_thb      | decimal  | ราคาสินค้า(บาท)                     |
+| product_price_full_thb | decimal  | ราคาสินค้า(บาท) จุดทศนิยม 6 ตำแหน่ง |
+| product_image          | string   | รูปภาพสินค้า                        |
+| stock                  | int      | จำนวนสินค้าในสต๊อก                  |
+| product_brand          | string   | ยี่ห้อสินค้า                        |
+| summary                | object   | ตะกร้าสินค้า                        |
+| total_price            | decimal  | ราคาสุทธิ                           |
+| total_price_thb        | decimal  | ราคาสุทธิ(บาท)                      |
+| total_price_full_thb   | decimal  | ราคาสุทธิ(บาท) จุดทศนิยม 6 ตำแหน่ง  |
+| receive_point          | int      | จำนวนพ้อยที่ได้รับ                  |
+
+### API: Add to Cart
+#### คำอธิบาย
+สำหรับเพิ่มสินค้าลงตระกร้า
+
+#### **Endpoint:** `/addCart`
+
+#### **Method:** `PUT`
+
+#### Request
+
+##### **Header**
+
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/json |  -  |
+| Authorization  | Bearer `<access_token>` | **_Required_** |
+| Cookie  | refreshToken=`<refreshToken>` |  Optional, HttpOnly  |
+
+##### **Body**
 
 ```json
 {
@@ -143,13 +414,14 @@ status code : 200
 
 #### Response
 
-##### Header
+##### **Header**
 
-| key    | Value   |
-| ------ | ------- |
-| Content-Type  | application/json |
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/json | -    |
+| Cookie  | refreshToken=`<refreshToken>` |  Optional, HttpOnly  |
 
-##### Body
+##### **Body**
 
 ```json
 status code : 200
@@ -198,26 +470,113 @@ status code : 200
 | receive_point          | int      | จำนวนพ้อยที่ได้รับ                  |
 
 
-## API : Submit Order
+### API: Update Cart
+#### คำอธิบาย
+สำหรับอัปเดตข้อมูลสินค้าในตระกร้า
 
-### คำอธิบาย
+#### **Endpoint:** `/updateCart`
 
-ยืนยันการสั่งซื้อสินค้า โดยจะส่งข้อมูลสินค้าและที่อยู่ในการจัดส่ง
+#### **Method:** `PUT`
 
-### URL : /api/v1/order
+##### **Header**
 
-### METHOD: POST
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/json |  -  |
+| Authorization  | Bearer `<access_token>` | **_Required_** |
+| Cookie  | refreshToken=`<refreshToken>` |  Optional, HttpOnly  |
+
+##### **Body**
+
+```json
+{
+   "product_id": 1,
+   "quantity": 2
+}
+```
+
+| **Name**               | **Type** | **Description**         |
+| ---------------------- | -------- | ----------------------- |
+| product_id             | int      | รหัสสินค้า                 |
+| quantity               | int      | จำนวนสินค้า               |
+
+#### Response
+
+##### **Header**
+
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/json | -    |
+| Cookie  | refreshToken=`<refreshToken>` |  Optional, HttpOnly  |
+
+##### **Body**
+
+```json
+status code : 200
+{
+    "carts": [
+        {
+            "id": 1,
+            "user_id": 1,
+            "product_id": 1,
+            "quantity": 2,
+            "product_name": "Balance Training Bicycle",
+            "product_price": 119.95,
+            "product_price_thb": 4314.6,
+            "product_price_full_thb": 4314.597182,
+            "product_image": "/Balance_Training_Bicycle.png",
+            "stock": 100,
+            "product_brand": "SportsFun"
+        }
+    ],
+    "summary": {
+        "total_price": 239.9,
+        "total_price_thb": 8,629.19,
+        "total_price_full_thb": 8,629.1943636,
+        "receive_point": 86
+    }
+}
+```
+
+| **Name**               | **Type** | **Description**                     |
+| ---------------------- | -------- | ----------------------------------- |
+| carts                  | object   | ตะกร้าสินค้า                        |
+| user_id                | int      | รหัสผู้ใช้งาน                    |
+| product_id             | int      | รหัสสินค้า                        |
+| quantity               | int      | จำนวนสินค้า                         |
+| product_name           | string   | ชื่อสินค้า                          |
+| product_price          | decimal  | ราคาสินค้า                          |
+| product_price_thb      | decimal  | ราคาสินค้า(บาท)                     |
+| product_price_full_thb | decimal  | ราคาสินค้า(บาท) จุดทศนิยม 6 ตำแหน่ง |
+| product_image          | string   | รูปภาพสินค้า                        |
+| stock                  | int      | จำนวนสินค้าในสต๊อก                  |
+| product_brand          | string   | ยี่ห้อสินค้า                        |
+| summary                | object   | ตะกร้าสินค้า                        |
+| total_price            | decimal  | ราคาสุทธิ                           |
+| total_price_thb        | decimal  | ราคาสุทธิ(บาท)                      |
+| total_price_full_thb   | decimal  | ราคาสุทธิ(บาท) จุดทศนิยม 6 ตำแหน่ง  |
+| receive_point          | int      | จำนวนพ้อยที่ได้รับ                  |
+
+
+### API: Submit Order
+#### คำอธิบาย
+สำหรับยืนยันการสั่งซื้อสินค้า โดยจะส่งข้อมูลสินค้าและที่อยู่ในการจัดส่ง
+
+#### **Endpoint:** `/order`
+
+#### **Method:** `POST`
 
 #### Request
 
-##### Header
+##### **Header**
 
-| key    | Value   |
-| ------ | ------- |
-| Content-Type  | application/json |
-| uid | 1       |
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/json |  -  |
+| Authorization  | Bearer `<access_token>` | **_Required_** |
+| Cookie  | refreshToken=`<refreshToken>` |  Optional, HttpOnly  |
 
-##### Body
+##### **Body**
 
 ```json
 {
@@ -277,49 +636,50 @@ status code : 200
 
 #### Response
 
-##### Header
+##### **Header**
 
-| key    | Value   |
-| ------ | ------- |
-| Content-Type  | application/json |
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/json | -    |
+| Cookie  | refreshToken=`<refreshToken>` |  Optional, HttpOnly  |
 
-##### Body
+##### **Body**
 
 ```json
 status code : 200
 {
-    "order_id": 1,
+    "order_number": "2601079522001",
 }
 ```
 
 | **Name** | **Type** | **Description** |
 | -------- | -------- | --------------- |
-| order_id | int      | รหัสคำสั่งซื้อ  |
+| order_number | string      | รหัสคำสั่งซื้อ  |
 
-## API : Confirm Payment
 
-### คำอธิบาย
+### API: Confirm Payment
+#### คำอธิบาย
+สำหรับยืนยันการชำระเงิน โดยจะส่งข้อมูลหมายเลขของออเดอร์, OTP, และรหัสยืนยัน OTP เพื่อนำไปตัดเงินที่ธนาคารและส่งข้อมูลที่อยู่ในการจัดส่งให้กับทางขนส่งสินค้า
 
-ยืนยันการชำระเงิน โดยจะส่งข้อมูลหมายเลขของออเดอร์, OTP, และรหัสยืนยัน OTP เพื่อนำไปตัดเงินที่ธนาคารและส่งข้อมูลที่อยู่ในการจัดส่งให้กับทางขนส่งสินค้า
+#### **Endpoint:** `/confirmPayment`
 
-### URL : /api/v1/confirmPayment
-
-### METHOD: POST
+#### **Method:** `POST`
 
 #### Request
 
-##### Header
+##### **Header**
 
-| key    | Value   |
-| ------ | ------- |
-| Content-Type  | application/json |
-| uid | 1       |
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/json |  -  |
+| Authorization  | Bearer `<access_token>` | **_Required_** |
+| Cookie  | refreshToken=`<refreshToken>` |  Optional, HttpOnly  |
 
-##### Body
+##### **Body**
 
 ```json
 {
-  "order_id": 1,
+  "order_number": "2601079522001",
   "otp": 124532,
   "ref_otp": "AXYZ"
 }
@@ -327,33 +687,170 @@ status code : 200
 
 | **Name** | **Type** | **Description**   |
 | -------- | -------- | ----------------- |
-| order_id | int      | รหัสคำสั่งซื้อ|
-| otp      | int      | One Time Password |
-| ref_otp  | string   | รหัสยืนยัน OTP    |
+| order_number | string   | รหัสคำสั่งซื้อ     |
+| otp          | int      | One Time Password |
+| ref_otp      | string   | รหัสยืนยัน OTP    |
 
 #### Response
 
-##### Header
+##### **Header**
 
-| key    | Value   |
-| ------ | ------- |
-| Content-Type  | application/json |
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/json |  -  |
+| Cookie  | refreshToken=`<refreshToken>` |  Optional, HttpOnly  |
 
-##### Body
+##### **Body**
 
 ```json
-// Success (status code: 200)
+status code : 200
 {
-  "order_id": 1,
-  "payment_date": "2024-04-03T12:24:49.129923684+07:00",
+  "order_number": "2601079522001",
+  "payment_date": "2026-01-07T12:24:49.129923684+07:00",
   "shipping_method_id": 1,
   "tracking_number": "KR-385525357"
 }
 ```
 
+```json
+status code : 404 (ในกรณีที่หา Order Number ไม่เจอ)
+{
+  "order_number": "Order not found",
+}
+```
+
 | **Name**           | **Type** | **Description**            |
 | ------------------ | -------- | -------------------------- |
-| order_id           | int      | รหัสคำสั่งซื้อ         |
+| order_number       | string      | รหัสคำสั่งซื้อ         |
 | payment_date       | int      | วันเวลาการชำระเงิน         |
 | shipping_method_id | int      | หมายเลขช่องทางการส่งสินค้า |
 | tracking_number    | string   | หมายเลขติดตามการส่งสินค้า  |
+
+
+### API: Order Summary Detail
+#### คำอธิบาย
+สำหรับเรียกดูข้อมูลสรุปคำสั่งซื้อ โดยสามารถเลือกรูปแบบผลลัพธ์ (Response) ได้ 2 แบบคือ **JSON Data** หรือ **ไฟล์ PDF** ผ่านการระบุ Header `Accept`
+
+#### **Endpoint:** `/order/:id/summary`
+
+> Example: /api/v1/order/2601249522001/summary
+
+#### **Method:** `POST`
+
+
+#### Request
+
+##### URL Parameters
+
+| **Name** | **Description** |
+| :--- | :--- |
+| id | _**Required**_ เลขที่คำสั่งซื้อ (Order Number) |
+
+##### **Header**
+
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/json |  -  |
+| Authorization  | Bearer `<access_token>` | **_Required_** |
+| Cookie  | refreshToken=`<refreshToken>` |  Optional, HttpOnly  |
+| Accept | `application/pdf`, `*/*` | หากต้องการผลลัพธ์เป็นไฟล์ **PDF** (Default) |
+| Accept | `application/json` | หากต้องการผลลัพธ์เป็น **JSON** |
+
+##### **Body**
+
+ไม่มี Body
+
+#### Response
+API นี้มีการตอบกลับ 2 รูปแบบ ขึ้นอยู่กับ Header `Accept` ที่ส่งมา
+
+##### 1. Case: Request JSON
+**Condition:** ส่ง Header `Accept: application/json`
+
+**Header**
+
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/json |  ผลลัพธ์เป็น **JSON**  |
+| Cookie  | refreshToken=`<refreshToken>` |  Optional, HttpOnly  |
+| Accept | application/json | ผลลัพธ์เป็น **JSON** |
+
+**Body**
+
+```json
+status code : 200
+{
+  "order_number": "2601079522001",
+  "first_name": "John",
+  "last_name": "Doe",
+  "tracking_no": "KR-385525357",
+  "shipping_method": "Kerry",
+  "payment_method": "Credit Card / Debit Card",
+  "products": [
+    {
+      "product_brand": "SportsFun",
+      "product_name": "Balance Training Bicycle",
+      "quantity": 2,
+      "price_thb": 4314.6,
+      "total_price_thb": 8629.2
+    }
+  ],
+  "subtotal_price": 8629.2,
+  "discount_price": 0,
+  "total_price": 8679.2,
+  "shipping_fee": 50,
+  "burn_point": 0,
+  "receiving_point": 0,
+  "issued_date": "07-01-2026 12:24:49",
+}
+```
+
+| **Name**           | **Type** | **Description**            |
+| ------------------ | -------- | -------------------------- |
+| order_number       | string   | รหัสคำสั่งซื้อ                  |
+| first_name         | string   | ชื่อ                         |
+| last_name          | string   | นามสกุล                     |
+| tracking_no        | string   | หมายเลขติดตามการส่งสินค้า      |
+| shipping_method    | string   | วิธีการส่งสินค้า                |
+| payment_method     | string   | วิธีการส่งชำระเงิน             |
+| products           | array    | รายการสินค้าที่สั่งซื้อ            |
+| product_brand      | string   | ยี่ห้อสินค้า                    |
+| product_name       | string   | ชื่อสินค้า                     |
+| quantity           | int      | จำนวนสินค้า                  |
+| price_thb          | decimal  | ราคาต่อสินค้า 1 ชิ้น(บาท)       |
+| total_price_thb    | decimal  | ราคารวมของสินค้ารายการนั้น(บาท)|
+| sub_total_price    | decimal  | ราคาของรายการสินค้าก่อนลด(บาท)|
+| discount_price     | decimal  | ส่วนลด                      |
+| total_price        | decimal  | ราคาสุทธิ                    |
+| receiving_point    | int      | จำนวนพ้อยที่ได้รับ              |
+| issued_date        | string   | วันเวลาที่ทำการสั่งซื้อ           |
+
+##### 2. Case: Request PDF
+**Condition:** ส่ง Header `Accept: application/pdf`, `*/*`, หรือไม่ส่ง (Empty)
+
+**Header (Success: 200 OK)**
+
+| Key    | Value   | Remark  |
+| ------ | ------- | ------- |
+| Content-Type  | application/pdf |  -  |
+| Cookie  | refreshToken=`<refreshToken>` |  Optional, HttpOnly  |
+| Content-Disposition | attachment; filename="Order_Summary_`<order_number>`.pdf" | ชื่อไฟล์ PDF |
+| Accept | `application/json` | ผลลัพธ์เป็น **Binary Data ของไฟล์ PDF** |
+
+**Body**
+
+```
+status code : 200
+Binary Data ของไฟล์ PDF
+```
+
+```json
+status code : Not Acceptable 406 (ในกรณีที่ส่ง Header Accept ที่ระบบไม่รองรับ (เช่น text/html))
+(Empty)
+```
+
+```json
+status code : 404 (ในกรณีที่ไม่พบเลขที่คำสั่งซื้อในระบบ)
+{
+  "error": "Order not found"
+}
+```
