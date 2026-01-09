@@ -1,5 +1,5 @@
 ## Business Needs and Conditions
-1. Order Number
+1. [Order Number](https://github.com/SCK-SEAL-TEAM-One/sck-online-store/wiki/Business-Needs-and-Conditions#order-number)
 
 ## API Specification
 1. [API Search Product](https://github.com/SCK-SEAL-TEAM-One/sck-online-store/wiki/API-Specification#api-search)
