@@ -43,7 +43,7 @@ Base URL สำหรับ API ทั้งหมดคือ `/api/v1`
 
 ```json
 {
-   "username": "john_doe",
+   "username": "user_70",
    "password": "P@ssw0rd"
 }
 ```
@@ -648,13 +648,13 @@ status code : 200
 ```json
 status code : 200
 {
-    "order_number": "2601079522001",
+    "order_number": 2604029522070001,
 }
 ```
 
 | **Name** | **Type** | **Description** |
 | -------- | -------- | --------------- |
-| order_number | string      | รหัสคำสั่งซื้อ  |
+| order_number | number      | รหัสคำสั่งซื้อ  |
 
 
 ### API: Confirm Payment
@@ -679,7 +679,7 @@ status code : 200
 
 ```json
 {
-  "order_number": "2601079522001",
+  "order_number": "2604029522070001",
   "otp": 124532,
   "ref_otp": "AXYZ"
 }
@@ -705,8 +705,8 @@ status code : 200
 ```json
 status code : 200
 {
-  "order_number": "2601079522001",
-  "payment_date": "2026-01-07T12:24:49.129923684+07:00",
+  "order_number": "2604029522070001",
+  "payment_date": "2026-04-02T12:24:49.129923684+07:00",
   "shipping_method_id": 1,
   "tracking_number": "KR-385525357"
 }
@@ -733,7 +733,7 @@ status code : 404 (ในกรณีที่หา Order Number ไม่เ�
 
 #### **Endpoint:** `/order/:id/summary`
 
-> Example: /api/v1/order/2601249522001/summary
+> Example: /api/v1/order/2604029522070001/summary
 
 #### **Method:** `POST`
 
@@ -834,7 +834,7 @@ status code : 200
 | Content-Type  | application/pdf |  -  |
 | Cookie  | refreshToken=`<refreshToken>` |  Optional, HttpOnly  |
 | Content-Disposition | attachment; filename="Order_Summary_`<order_number>`.pdf" | ชื่อไฟล์ PDF |
-| Accept | `application/json` | ผลลัพธ์เป็น **Binary Data ของไฟล์ PDF** |
+| Accept | `application/pdf` | ผลลัพธ์เป็น **Binary Data ของไฟล์ PDF** |
 
 **Body**
 
