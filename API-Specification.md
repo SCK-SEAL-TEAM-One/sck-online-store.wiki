@@ -654,7 +654,7 @@ status code : 200
 
 | **Name** | **Type** | **Description** |
 | -------- | -------- | --------------- |
-| order_number | number      | รหัสคำสั่งซื้อ  |
+| order_number | int      | รหัสคำสั่งซื้อ  |
 
 
 ### API: Confirm Payment
@@ -679,7 +679,7 @@ status code : 200
 
 ```json
 {
-  "order_number": "2604029522070001",
+  "order_number": 2604029522070001,
   "otp": 124532,
   "ref_otp": "AXYZ"
 }
@@ -687,7 +687,7 @@ status code : 200
 
 | **Name** | **Type** | **Description**   |
 | -------- | -------- | ----------------- |
-| order_number | string   | รหัสคำสั่งซื้อ     |
+| order_number | int   | รหัสคำสั่งซื้อ     |
 | otp          | int      | One Time Password |
 | ref_otp      | string   | รหัสยืนยัน OTP    |
 
@@ -705,7 +705,7 @@ status code : 200
 ```json
 status code : 200
 {
-  "order_number": "2604029522070001",
+  "order_number": 2604029522070001,
   "payment_date": "2026-04-02T12:24:49.129923684+07:00",
   "shipping_method_id": 1,
   "tracking_number": "KR-385525357"
@@ -721,7 +721,7 @@ status code : 404 (ในกรณีที่หา Order Number ไม่เ�
 
 | **Name**           | **Type** | **Description**            |
 | ------------------ | -------- | -------------------------- |
-| order_number       | string      | รหัสคำสั่งซื้อ         |
+| order_number       | int      | รหัสคำสั่งซื้อ         |
 | payment_date       | int      | วันเวลาการชำระเงิน         |
 | shipping_method_id | int      | หมายเลขช่องทางการส่งสินค้า |
 | tracking_number    | string   | หมายเลขติดตามการส่งสินค้า  |
@@ -779,7 +779,7 @@ API นี้มีการตอบกลับ 2 รูปแบบ ขึ้
 ```json
 status code : 200
 {
-  "order_number": "2601079522001",
+  "order_number": "2604029522070001",
   "first_name": "John",
   "last_name": "Doe",
   "tracking_no": "KR-385525357",
